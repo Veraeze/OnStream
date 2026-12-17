@@ -1,0 +1,148 @@
+.mapping form {
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.mapping__head {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.mapping__head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.mapping__head p {
+  margin: 0.3rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.mapping__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.mapping__table thead th {
+  padding: 0.4rem 0.9rem;
+  border-bottom: 1px solid var(--rule-strong);
+  background: rgba(35, 39, 44, 0.05);
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--ink-2);
+}
+
+.mapping__table tbody th,
+.mapping__table td {
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.mapping__table tbody th {
+  font-weight: 600;
+  width: 34%;
+}
+
+.mapping__field {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.mapping__table select {
+  width: 100%;
+  max-width: 22rem;
+  height: 2.2rem;
+  padding: 0 0.5rem;
+  background: var(--field);
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+}
+
+.mapping__row--error select {
+  border-color: var(--error);
+  box-shadow: inset 0 0 0 1px var(--error);
+}
+
+.mapping__error {
+  margin: 0.3rem 0 0;
+  font-size: 0.8rem;
+  color: var(--error);
+}
+
+.mapping__sample {
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.mapping__notes {
+  margin: 0;
+  padding: 0.7rem 0.9rem 0.2rem 2rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.mapping__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem 0.9rem;
+}
+
+.mapping__actions button {
+  height: 2.4rem;
+  padding: 0 1.1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mapping__actions .mapping__cancel {
+  background: transparent;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .mapping__table thead {
+    display: none;
+  }
+
+  .mapping__table,
+  .mapping__table tbody,
+  .mapping__table tr,
+  .mapping__table th,
+  .mapping__table td {
+    display: block;
+    width: 100% !important;
+  }
+
+  .mapping__table tr {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .mapping__table tbody th,
+  .mapping__table td {
+    border: 0;
+    padding: 0.2rem 0.9rem;
+  }
+
+  .mapping__sample:not(:empty)::before {
+    content: 'First value: ';
+    font-family: var(--font-sans);
+  }
+}

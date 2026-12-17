@@ -64,16 +64,28 @@
   border-right: 0;
 }
 
+/* Phase key: the same short line used in the chart legends, placed before
+   the label, so each baseline box is tied to its chart. */
 .box--oil {
-  box-shadow: inset 3px 0 0 var(--oil);
+  --phase-color: var(--oil);
 }
 
 .box--water {
-  box-shadow: inset 3px 0 0 var(--water);
+  --phase-color: var(--water);
 }
 
 .box--gas {
-  box-shadow: inset 3px 0 0 var(--gas);
+  --phase-color: var(--gas);
+}
+
+.box--oil .box__label::before,
+.box--water .box__label::before,
+.box--gas .box__label::before {
+  content: '';
+  align-self: center;
+  width: 14px;
+  height: 3px;
+  background: var(--phase-color);
 }
 
 .box__label {

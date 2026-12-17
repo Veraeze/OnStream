@@ -2,10 +2,11 @@
 // and never build requests themselves.
 
 export class ApiError extends Error {
-  constructor(code, message, fields) {
+  constructor(code, message, fields, details) {
     super(message)
     this.code = code
     this.fields = fields ?? {}
+    this.details = details ?? null
   }
 }
 
@@ -19,7 +20,7 @@ function buildForm(fields, file) {
 async function readError(response) {
   try {
     const body = await response.json()
-    return new ApiError(body.error.code, body.error.message, body.error.fields)
+    return new ApiError(body.error.code, body.error.message, body.error.fields, body.error.details)
   } catch {
     return new ApiError('NETWORK_ERROR', `The server responded with status ${response.status}.`)
   }

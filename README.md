@@ -34,6 +34,7 @@ Synthetic data only (no real field data). Both files belong to this restart even
 | Baseline flowing pressure | 420 psig |
 
 - `sample-data/restart_field_demo.csv`: 29 measurements over 72 h at irregular intervals (30 min, then hourly, 2-hourly, 4-hourly, 6-hourly). Liquids unload first, oil ramps up, briefly reaches baseline, then settles near 94% of baseline; pressure falls from 891 psig to about 428 psig.
+- `sample-data/restart_field_demo_renamed.csv`: the same readings with field-style headers (`Date/Time`, `Oil (STB/d)`, `FTHP (psig)` …) and an extra `Choke (1/64 in)` column. Uploading it opens the column-mapping step.
 - `sample-data/restart_with_issues.csv`: 15 rows that exercise every validation rule (5 valid, 1 warning, 9 invalid). The `remarks` column explains each row.
 
 ## Project structure

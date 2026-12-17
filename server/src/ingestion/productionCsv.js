@@ -1,6 +1,6 @@
 import { parse } from 'csv-parse/sync'
-import { REQUIRED_COLUMNS } from '../config/analysisConfig.js'
 import { HttpError } from '../utils/httpError.js'
+import { resolveColumnMapping } from './columnMapping.js'
 
 // Checks that an uploaded file really is a CSV text file. The browser's MIME
 // type is not trusted, so this checks the extension AND the content.
@@ -24,10 +24,11 @@ export function assertCsvFile(file) {
 }
 
 // Parses the measurement CSV and checks its structure (file-level checks).
-// Returns { columns, records }; each record is { rowNumber, values } where
+// requestedMapping is the user's confirmed column mapping, if any.
+// Returns { columns, records, columnMapping }; each record is { rowNumber, values } where
 // values holds the ORIGINAL text of every field, untrimmed and unconverted.
 // rowNumber is the line in the file (the header is line 1).
-export function parseProductionCsv(buffer) {
+export function parseProductionCsv(buffer, requestedMapping) {
   const text = buffer.toString('utf-8')
   if (text.replace(/^\uFEFF/, '').trim() === '') {
     throw new HttpError(400, 'EMPTY_FILE', 'The CSV file is empty.')
@@ -59,14 +60,13 @@ export function parseProductionCsv(buffer) {
     )
   }
 
-  const missing = REQUIRED_COLUMNS.filter((name) => !columns.includes(name))
-  if (missing.length > 0) {
-    throw new HttpError(
-      422,
-      'MISSING_COLUMNS',
-      `The CSV is missing required columns: ${missing.join(', ')}. ` +
-        `Required: ${REQUIRED_COLUMNS.join(', ')}.`,
-    )
+  let columnMapping
+  try {
+    columnMapping = resolveColumnMapping(columns, requestedMapping)
+  } catch (err) {
+    // Give the mapping screen an example value from each column.
+    if (err.code === 'MISSING_COLUMNS' && rows.length > 0) err.details.sampleValues = rows[0].record
+    throw err
   }
 
   if (rows.length === 0) {
@@ -74,7 +74,7 @@ export function parseProductionCsv(buffer) {
   }
 
   const records = rows.map(({ record, info }) => ({ rowNumber: info.lines, values: record }))
-  return { columns, records }
+  return { columns, records, columnMapping }
 }
 
 function toStructureError(err) {

@@ -1,4 +1,5 @@
 import { RATE_COLUMNS } from '../config/analysisConfig.js'
+import { identityMapping } from '../ingestion/columnMapping.js'
 import { isBlank, parseNumber } from './numbers.js'
 import { parseTimestamp } from './timestamps.js'
 
@@ -19,9 +20,10 @@ export const MEASUREMENT_STATUS = { VALID: 'VALID', WARNING: 'WARNING', INVALID:
 //   no way to tell which reading is correct.
 // - A measurement exactly at the restart time is valid (elapsed 0 h).
 //
+// columnMapping says which header holds each field (see columnMapping.js).
 // The original CSV text in record.values is never changed.
-export function validateMeasurements(records, restartEvent) {
-  const measurements = records.map((record) => validateRow(record, restartEvent))
+export function validateMeasurements(records, restartEvent, columnMapping = identityMapping()) {
+  const measurements = records.map((record) => validateRow(record, restartEvent, columnMapping))
   flagDuplicateTimestamps(measurements)
   for (const measurement of measurements) {
     measurement.status = statusFromIssues(measurement.issues)
@@ -50,8 +52,12 @@ export function orderForDisplay(measurements) {
   })
 }
 
-function validateRow({ rowNumber, values }, restartEvent) {
+function validateRow({ rowNumber, values: original }, restartEvent, columnMapping) {
   const issues = []
+  // The required fields of this row, read through the column mapping.
+  const values = Object.fromEntries(
+    Object.entries(columnMapping).map(([field, column]) => [field, original[column]]),
+  )
 
   const timestamp = isBlank(values.timestamp) ? null : parseTimestamp(values.timestamp)
   if (isBlank(values.timestamp)) {
@@ -73,7 +79,7 @@ function validateRow({ rowNumber, values }, restartEvent) {
 
   return {
     rowNumber,
-    original: values,
+    original,
     timestamp,
     oilRate: rates.oil_rate,
     waterRate: rates.water_rate,

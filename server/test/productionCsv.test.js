@@ -29,7 +29,8 @@ test('rejects missing required columns and names them', () => {
   try {
     parseProductionCsv(csv('timestamp,oil_rate,gas_rate\n2026-03-14T07:00Z,1,2\n'))
   } catch (err) {
-    assert.match(err.message, /water_rate, flowing_pressure/)
+    assert.match(err.message, /missing required columns: water_rate, flowing_pressure\./)
+    assert.match(err.message, /Columns found in the file: timestamp, oil_rate, gas_rate\./)
   }
 })
 

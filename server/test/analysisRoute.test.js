@@ -70,3 +70,28 @@ test('rejects a CSV with missing columns', async () => {
   assert.equal(status, 422)
   assert.equal(body.error.code, 'MISSING_COLUMNS')
 })
+
+test('missing columns response includes a suggested mapping', async () => {
+  const csvText = await readFile(new URL('../../sample-data/restart_field_demo_renamed.csv', import.meta.url), 'utf-8')
+  const { status, body } = await post(form(EVENT, csvText))
+  assert.equal(status, 422)
+  assert.equal(body.error.code, 'MISSING_COLUMNS')
+  assert.equal(body.error.details.suggestedMapping.timestamp, 'Date/Time')
+  assert.equal(body.error.details.sampleValues['Oil (STB/d)'], '176')
+})
+
+test('analyses a renamed file with a confirmed column mapping', async () => {
+  const csvText = await readFile(new URL('../../sample-data/restart_field_demo_renamed.csv', import.meta.url), 'utf-8')
+  const mapping = {
+    timestamp: 'Date/Time',
+    oil_rate: 'Oil (STB/d)',
+    water_rate: 'Water (STB/d)',
+    gas_rate: 'Gas (scf/d)',
+    flowing_pressure: 'FTHP (psig)',
+  }
+  const { status, body } = await post(form({ ...EVENT, column_mapping: JSON.stringify(mapping) }, csvText))
+  assert.equal(status, 200)
+  assert.deepEqual(body.columnMapping, mapping)
+  assert.equal(body.summary.latest.oil.rate, 1170)
+  assert.equal(body.stability.window.timeToStabilityHours, 8)
+})

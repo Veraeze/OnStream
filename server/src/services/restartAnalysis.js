@@ -11,12 +11,13 @@ import {
   validateMeasurements,
 } from '../validation/measurements.js'
 import { HttpError } from '../utils/httpError.js'
+import { identityMapping } from '../ingestion/columnMapping.js'
 
 // Runs a restart analysis from an already-validated restart event, stability
 // settings and the parsed CSV records. Returns a plain object ready to send
 // as JSON or to turn into a report.
-export function analyseRestart({ event, settings, columns, records }) {
-  const measurements = validateMeasurements(records, event)
+export function analyseRestart({ event, settings, columns, records, columnMapping = identityMapping() }) {
+  const measurements = validateMeasurements(records, event, columnMapping)
   const usable = sortChronologically(measurements)
 
   if (usable.length === 0) {
@@ -56,6 +57,7 @@ export function analyseRestart({ event, settings, columns, records }) {
     event: describeEvent(event),
     settings,
     columns,
+    columnMapping,
     summary: {
       totalRows: measurements.length,
       validCount: countStatus(measurements, MEASUREMENT_STATUS.VALID),

@@ -1,3 +1,16 @@
+.measurements__mapping {
+  margin: -0.4rem 0 0.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+
+.measurements__pair {
+  white-space: nowrap;
+}
+
 .measurements {
   border: 1px solid var(--rule-strong);
   background: var(--paper);

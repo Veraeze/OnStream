@@ -1,4 +1,5 @@
 import { formatHours, formatPercent, formatPressure, formatRate, formatTimestamp, NOT_AVAILABLE } from '../format.js'
+import { isIdentityMapping, REQUIRED_FIELDS } from '../columnMapping.js'
 import SectionHeading from './SectionHeading.jsx'
 import './MeasurementsTable.css'
 
@@ -9,6 +10,7 @@ const STATUS_LABEL = { VALID: 'Valid', WARNING: 'Warning', INVALID: 'Invalid' }
 export default function MeasurementsTable({ result }) {
   const offset = result.event.restartOffsetMinutes
   const windowRows = new Set(result.stability.window?.rowNumbers ?? [])
+  const mapping = result.columnMapping
 
   return (
     <section className="section" aria-labelledby="measurements-title">
@@ -17,6 +19,16 @@ export default function MeasurementsTable({ result }) {
         title="Measurements"
         note={`Times shown in the restart event's offset. ${NOT_AVAILABLE} = not available.`}
       />
+      {!isIdentityMapping(mapping) && (
+        <p className="measurements__mapping">
+          <span className="label">Columns used</span>{' '}
+          {REQUIRED_FIELDS.map(({ field }) => (
+            <span key={field} className="measurements__pair">
+              <span className="num">{mapping[field]}</span> → <span className="num">{field}</span>
+            </span>
+          ))}
+        </p>
+      )}
       <div className="measurements">
         <table>
           <thead>
@@ -36,7 +48,7 @@ export default function MeasurementsTable({ result }) {
           </thead>
           <tbody>
             {result.measurements.map((m) => (
-              <Row key={m.rowNumber} measurement={m} offset={offset} inWindow={windowRows.has(m.rowNumber)} />
+              <Row key={m.rowNumber} measurement={m} mapping={mapping} offset={offset} inWindow={windowRows.has(m.rowNumber)} />
             ))}
           </tbody>
         </table>
@@ -45,11 +57,13 @@ export default function MeasurementsTable({ result }) {
   )
 }
 
-function Row({ measurement: m, offset, inWindow }) {
+function Row({ measurement: m, mapping, offset, inWindow }) {
   const invalid = m.status === 'INVALID'
   const classes = [`row--${m.status.toLowerCase()}`, inWindow && 'row--window'].filter(Boolean).join(' ')
   // Invalid rows show the original text so the user can see what was wrong.
-  const raw = (column) => m.original[column] === '' ? '(blank)' : m.original[column]
+  // Original cells are read through the column mapping (file headers may differ).
+  const cell = (field) => m.original[mapping[field]] ?? ''
+  const raw = (field) => (cell(field).trim() === '' ? '(blank)' : cell(field))
 
   return (
     <>
@@ -68,7 +82,7 @@ function Row({ measurement: m, offset, inWindow }) {
         <td className="num r" data-label="Gas rate (scf/d)">{invalid ? raw('gas_rate') : formatRate(m.gas.rate)}</td>
         <td className="num r" data-label="Gas (% baseline)">{invalid ? NOT_AVAILABLE : formatPercent(m.gas.recoveryPercent)}</td>
         <td className="num r" data-label="Flowing pressure (psig)">
-          {m.original.flowing_pressure.trim() === ''
+          {cell('flowing_pressure').trim() === ''
             ? 'not read'
             : invalid || m.flowingPressure === null
               ? raw('flowing_pressure')

@@ -26,6 +26,7 @@ export function createApp() {
     if (err instanceof HttpError) {
       const error = { code: err.code, message: err.message }
       if (err.fields) error.fields = err.fields
+      if (err.details) error.details = err.details
       return res.status(err.status).json({ success: false, error })
     }
 

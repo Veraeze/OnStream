@@ -1,8 +1,9 @@
 .error-message {
   margin-top: 1.25rem;
   padding: 0.75rem 1rem;
-  border: 1px solid var(--error);
-  border-left: 5px solid var(--error);
+  border: 1.5px solid var(--error);
+  outline: 1px solid var(--error);
+  outline-offset: 3px;
   background: var(--error-wash);
 }
 

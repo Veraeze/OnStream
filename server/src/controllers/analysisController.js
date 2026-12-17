@@ -1,3 +1,4 @@
+import { parseColumnMappingField } from '../ingestion/columnMapping.js'
 import { assertCsvFile, parseProductionCsv } from '../ingestion/productionCsv.js'
 import { analyseRestart } from '../services/restartAnalysis.js'
 import { HttpError } from '../utils/httpError.js'
@@ -18,8 +19,9 @@ export function runAnalysisFromRequest(req) {
     throw new HttpError(422, 'INVALID_RESTART_EVENT', 'Check the restart event details.', fields)
   }
 
-  const { columns, records } = parseProductionCsv(req.file.buffer)
-  return analyseRestart({ event, settings, columns, records })
+  const requestedMapping = parseColumnMappingField(input.column_mapping)
+  const parsed = parseProductionCsv(req.file.buffer, requestedMapping)
+  return analyseRestart({ event, settings, ...parsed })
 }
 
 // POST /api/analyses

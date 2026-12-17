@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ApiError, runAnalysis } from './api/onStreamApi.js'
 import TrendCharts from './charts/TrendCharts.jsx'
 import AppHeader from './components/AppHeader.jsx'
+import ColumnMappingPanel from './components/ColumnMappingPanel.jsx'
 import EmptyState from './components/EmptyState.jsx'
 import ErrorMessage from './components/ErrorMessage.jsx'
 import MeasurementsTable from './components/MeasurementsTable.jsx'
@@ -17,21 +18,36 @@ export default function App() {
   const [requestError, setRequestError] = useState(null)
   const [result, setResult] = useState(null)
   const [busy, setBusy] = useState(false)
+  // Column mapping confirmed by the user for the current file, and the
+  // server's request for one when the file's headers don't match.
+  const [columnMapping, setColumnMapping] = useState(null)
+  const [mappingRequest, setMappingRequest] = useState(null)
 
-  async function handleSubmit(event) {
-    event.preventDefault()
+  function handleFileChange(nextFile) {
+    setFile(nextFile)
+    setColumnMapping(null)
+    setMappingRequest(null)
+  }
+
+  async function analyse(mapping) {
     setRequestError(null)
-
     const errors = checkEventForm(form, file)
     setFieldErrors(errors)
     if (Object.keys(errors).length > 0) return
 
+    const fields = buildEventFields(form)
+    if (mapping) fields.column_mapping = JSON.stringify(mapping)
+
     setBusy(true)
     try {
-      setResult(await runAnalysis(buildEventFields(form), file))
+      setResult(await runAnalysis(fields, file))
+      setColumnMapping(mapping)
+      setMappingRequest(null)
     } catch (error) {
       setResult(null)
-      if (error instanceof ApiError && Object.keys(error.fields).length > 0) {
+      if (error instanceof ApiError && error.code === 'MISSING_COLUMNS' && error.details) {
+        setMappingRequest(error.details)
+      } else if (error instanceof ApiError && Object.keys(error.fields).length > 0) {
         setFieldErrors(error.fields)
       } else {
         setRequestError(error)
@@ -39,6 +55,11 @@ export default function App() {
     } finally {
       setBusy(false)
     }
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    analyse(columnMapping)
   }
 
   return (
@@ -51,11 +72,21 @@ export default function App() {
           errors={fieldErrors}
           busy={busy}
           onChange={setForm}
-          onFileChange={setFile}
+          onFileChange={handleFileChange}
           onSubmit={handleSubmit}
         />
         {requestError && <ErrorMessage error={requestError} />}
-        {!result && !requestError && <EmptyState />}
+        {mappingRequest && (
+          <ColumnMappingPanel
+            key={file?.name}
+            request={mappingRequest}
+            fileName={file?.name}
+            busy={busy}
+            onConfirm={analyse}
+            onCancel={() => setMappingRequest(null)}
+          />
+        )}
+        {!result && !requestError && !mappingRequest && <EmptyState />}
         {result && (
           <>
             <RecoverySummary result={result} />
