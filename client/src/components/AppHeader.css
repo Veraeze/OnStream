@@ -1,0 +1,91 @@
+.masthead {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.25rem 0.25rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.masthead__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.masthead__mark {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: var(--oil);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.masthead__baseline {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 2.5;
+}
+
+.masthead__name {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.masthead__tagline {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+
+.masthead__api {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.masthead__lamp {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-3);
+}
+
+.masthead__api--online .masthead__lamp {
+  background: var(--oil);
+  border-color: var(--oil);
+}
+
+.masthead__api--offline {
+  color: var(--error);
+}
+
+.masthead__api--offline .masthead__lamp {
+  background: var(--error);
+  border-color: var(--error);
+  border-radius: 1px;
+}
+
+@media (max-width: 720px) {
+  .masthead {
+    padding: 1rem;
+  }
+
+  .masthead__tagline {
+    display: none;
+  }
+}

@@ -1,31 +1,112 @@
-/* Placeholder styles for Milestone 1. The full visual design
-   ("well test report sheet") arrives in Milestone 6. */
+/* OnStream visual language: a well test report sheet.
+   Warm paper, dark ink, a faint engineering grid, ruled boxes with small
+   caps labels, tabular monospace numerals, and colour reserved for the
+   three phases (oil, water, gas) and for problems. */
 :root {
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  color: #22262b;
-  background: #f4f1e8;
+  --desk: #e7e2d6;
+  --paper: #f8f6f0;
+  --grid: rgba(60, 70, 80, 0.06);
+  --rule: #cdc5b2;
+  --rule-strong: #8f8775;
+  --ink: #23272c;
+  --ink-2: #5a5f66;
+  --ink-3: #868a90;
+  --oil: #2e7d46;
+  --water: #2b62a8;
+  --gas: #b8432f;
+  --pressure: #2a2e33;
+  --error: #a3341f;
+  --error-wash: #f6e3dc;
+  --warning: #8a5a00;
+  --warning-wash: #f7ecd2;
+  --field: #fffefb;
+  --focus: #2b62a8;
+
+  --font-sans: 'Archivo', system-ui, sans-serif;
+  --font-label: 'Archivo Narrow', 'Archivo', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--desk);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  min-width: 320px;
 }
 
-.setup {
-  max-width: 40rem;
-  margin: 4rem auto;
-  padding: 0 1.25rem;
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
 }
 
-.setup h1 {
-  margin: 0 0 0.25rem;
-  font-size: 1.75rem;
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
-.setup p {
-  line-height: 1.5;
+.sheet {
+  max-width: 1180px;
+  margin: 0 auto 3rem;
+  padding: 1.75rem 2rem 2.5rem;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 1px solid var(--rule);
+  box-shadow: 0 1px 0 var(--rule), 0 12px 30px -18px rgba(35, 39, 44, 0.35);
 }
 
-.api-status {
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-  font-size: 0.9rem;
+/* Small-caps label used on every ruled box, column and section. */
+.label {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  font-family: var(--font-label);
+  font-size: 0.78em;
+  font-weight: 500;
+  color: var(--ink-3);
+  margin-left: 0.3em;
+}
+
+.section {
+  margin-top: 2.25rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .sheet {
+    margin: 0;
+    padding: 1.25rem 1rem 2rem;
+    border-left: 0;
+    border-right: 0;
+  }
 }

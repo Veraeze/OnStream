@@ -1,0 +1,239 @@
+.ticket {
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.ticket__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.ticket__head h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.ticket__head p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+
+.ticket__row {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  position: relative;
+}
+
+.ticket__row--event {
+  grid-template-columns: 1fr 1.25fr 1.25fr 0.9fr;
+}
+
+.ticket__row--run {
+  grid-template-columns: 0.8fr 0.9fr 2fr 1fr;
+  border-bottom: 0;
+}
+
+.ticket__legend {
+  float: left;
+  width: 100%;
+  padding: 0.3rem 0.9rem;
+  background: rgba(35, 39, 44, 0.05);
+  border-bottom: 1px solid var(--rule);
+  grid-column: 1 / -1;
+}
+
+.box {
+  padding: 0.55rem 0.9rem 0.7rem;
+  border-right: 1px solid var(--rule);
+  min-width: 0;
+}
+
+.box:last-child,
+.ticket__row > .box:nth-last-child(1) {
+  border-right: 0;
+}
+
+.box--oil {
+  box-shadow: inset 3px 0 0 var(--oil);
+}
+
+.box--water {
+  box-shadow: inset 3px 0 0 var(--water);
+}
+
+.box--gas {
+  box-shadow: inset 3px 0 0 var(--gas);
+}
+
+.box__label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+
+.box__unit {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.box__optional {
+  margin-left: auto;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--ink-3);
+}
+
+.box__control {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.box input:not([type='file']),
+.box select {
+  width: 100%;
+  min-width: 0;
+  height: 2.25rem;
+  padding: 0 0.55rem;
+  background: var(--field);
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  font-size: 0.95rem;
+}
+
+.ticket__file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.ticket__file-button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 2.25rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--field);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ticket__file-input:focus-visible + .ticket__file-button {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.ticket__file-name {
+  font-size: 0.85rem;
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.box--error input,
+.box--error select {
+  border-color: var(--error);
+  box-shadow: inset 0 0 0 1px var(--error);
+}
+
+.box__error {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--error);
+}
+
+.box__error::before {
+  content: '▲ ';
+  font-size: 0.7em;
+}
+
+.ticket__action {
+  display: flex;
+  align-items: flex-end;
+  padding: 0.7rem 0.9rem;
+}
+
+.ticket__action button {
+  width: 100%;
+  height: 2.5rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.ticket__action button:hover:not(:disabled) {
+  background: #000;
+}
+
+.ticket__action button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.ticket__note {
+  margin: 0;
+  padding: 0.45rem 0.9rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.78rem;
+  color: var(--ink-3);
+}
+
+@media (max-width: 900px) {
+  .ticket__row,
+  .ticket__row--event,
+  .ticket__row--run {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .box {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .box:nth-of-type(2n) {
+    border-right: 0;
+  }
+
+  .box--wide,
+  .ticket__action {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .ticket__row,
+  .ticket__row--event,
+  .ticket__row--run {
+    grid-template-columns: 1fr;
+  }
+
+  .box {
+    border-right: 0;
+  }
+}

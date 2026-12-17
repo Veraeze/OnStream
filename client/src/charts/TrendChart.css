@@ -1,0 +1,67 @@
+.trend {
+  margin: 0;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  min-width: 0;
+}
+
+.trend__caption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.trend__swatch {
+  width: 14px;
+  height: 3px;
+  align-self: center;
+}
+
+.trend__title {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.trend__baseline {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+
+.trend__baseline-key {
+  width: 18px;
+  border-top: 1.5px dashed var(--ink);
+}
+
+.trend__plot {
+  height: 250px;
+  padding: 0.25rem 0.25rem 0;
+}
+
+.trend__empty {
+  margin: 0;
+  height: 250px;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.trend__tooltip {
+  padding: 0.45rem 0.6rem;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 2px 2px 0 rgba(35, 39, 44, 0.15);
+  font-size: 0.8rem;
+}
+
+.trend__tooltip p {
+  margin: 0;
+}

@@ -1,0 +1,152 @@
+.phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 0.75fr);
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+}
+
+.phase {
+  padding: 0.85rem 1rem 0.9rem;
+  border-right: 1px solid var(--rule);
+  border-top: 4px solid var(--phase-color, var(--ink));
+}
+
+.phase:last-child {
+  border-right: 0;
+}
+
+.phase--oil {
+  --phase-color: var(--oil);
+}
+
+.phase--water {
+  --phase-color: var(--water);
+}
+
+.phase--gas {
+  --phase-color: var(--gas);
+}
+
+.phase--pressure {
+  --phase-color: var(--pressure);
+}
+
+.phase p {
+  margin: 0;
+}
+
+.phase__percent {
+  margin-top: 0.2rem !important;
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.phase__rate {
+  margin-top: 0.35rem !important;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.phase__note {
+  margin-top: 0.35rem !important;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+
+.scale {
+  position: relative;
+  height: 6px;
+  margin: 0.55rem 0 0.2rem;
+  background: rgba(35, 39, 44, 0.08);
+}
+
+.scale__fill {
+  height: 100%;
+  background: var(--phase-color);
+}
+
+.scale__baseline {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--ink);
+}
+
+.phase__facts {
+  margin: 0.6rem 0 0;
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+}
+
+.phase__facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-top: 1px dotted var(--rule);
+  padding-top: 0.2rem;
+}
+
+.phase__facts dt {
+  color: var(--ink-2);
+}
+
+.phase__facts dd {
+  margin: 0;
+  text-align: right;
+}
+
+.quality {
+  margin: 0.6rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.45rem;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+
+.quality .label {
+  margin-right: 0.2rem;
+}
+
+.quality__tag {
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.quality__tag--warning {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.quality__tag--invalid {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+@media (max-width: 900px) {
+  .phases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .phase:nth-child(2) {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .phases {
+    grid-template-columns: 1fr;
+  }
+
+  .phase {
+    border-right: 0;
+  }
+}

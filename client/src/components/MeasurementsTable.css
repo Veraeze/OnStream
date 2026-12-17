@@ -1,0 +1,218 @@
+.measurements {
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  max-height: 34rem;
+  overflow: auto;
+}
+
+.measurements table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.measurements th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.5rem 0.6rem;
+  background: #efebe1;
+  border-bottom: 1.5px solid var(--ink);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.measurements th span {
+  display: block;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.measurements th.th--oil {
+  box-shadow: inset 0 3px 0 var(--oil);
+}
+
+.measurements th.th--water {
+  box-shadow: inset 0 3px 0 var(--water);
+}
+
+.measurements th.th--gas {
+  box-shadow: inset 0 3px 0 var(--gas);
+}
+
+.measurements td {
+  padding: 0.38rem 0.6rem;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+.measurements .r {
+  text-align: right;
+}
+
+.row--window td {
+  background: rgba(46, 125, 70, 0.07);
+}
+
+.row--invalid td {
+  color: var(--ink-3);
+}
+
+.row--invalid + .issues td,
+.row--warning + .issues td {
+  border-bottom: 1px solid var(--rule);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 50%;
+}
+
+.status--warning {
+  color: var(--warning);
+}
+
+.status--warning::before {
+  border: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 9px solid var(--warning);
+  border-radius: 0;
+  width: 0;
+  height: 0;
+}
+
+.status--invalid {
+  color: var(--error);
+}
+
+.status--invalid::before {
+  border: 0;
+  border-radius: 0;
+  background: var(--error);
+}
+
+.window-tag {
+  margin-left: 0.4rem;
+  padding: 0 0.3rem;
+  border: 1px solid var(--oil);
+  color: var(--oil);
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.issues td {
+  padding: 0 0.6rem 0.45rem 2.6rem;
+  white-space: normal;
+}
+
+.issues ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+}
+
+.issues--invalid li {
+  color: var(--error);
+}
+
+.issues--warning li {
+  color: var(--warning);
+}
+
+.issues__field {
+  display: inline-block;
+  min-width: 8.5rem;
+  color: var(--ink-2);
+}
+
+/* Phones: each reading becomes a stacked card. */
+@media (max-width: 720px) {
+  .measurements {
+    max-height: none;
+    border: 0;
+    background: transparent;
+  }
+
+  .measurements thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .measurements table,
+  .measurements tbody,
+  .measurements tr,
+  .measurements td {
+    display: block;
+  }
+
+  .measurements tr:not(.issues) {
+    margin-top: 0.75rem;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .measurements td {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--rule);
+    text-align: left !important;
+  }
+
+  .measurements td::before {
+    content: attr(data-label);
+    font-family: var(--font-label);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .measurements td[data-label^='Flowing'] {
+    grid-column: 1 / -1;
+  }
+
+  .issues {
+    border: 1px solid var(--rule-strong);
+    border-top: 0;
+    background: var(--paper);
+  }
+
+  .issues td {
+    padding: 0.5rem 0.6rem;
+  }
+
+  .issues__field {
+    display: block;
+  }
+}

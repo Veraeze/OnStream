@@ -1,0 +1,47 @@
+// All communication with the OnStream API. Components call these functions
+// and never build requests themselves.
+
+export class ApiError extends Error {
+  constructor(code, message, fields) {
+    super(message)
+    this.code = code
+    this.fields = fields ?? {}
+  }
+}
+
+function buildForm(fields, file) {
+  const body = new FormData()
+  for (const [name, value] of Object.entries(fields)) body.append(name, value)
+  body.append('file', file)
+  return body
+}
+
+async function readError(response) {
+  try {
+    const body = await response.json()
+    return new ApiError(body.error.code, body.error.message, body.error.fields)
+  } catch {
+    return new ApiError('NETWORK_ERROR', `The server responded with status ${response.status}.`)
+  }
+}
+
+// POST /api/analyses. Resolves with the analysis result.
+export async function runAnalysis(fields, file) {
+  let response
+  try {
+    response = await fetch('/api/analyses', { method: 'POST', body: buildForm(fields, file) })
+  } catch {
+    throw new ApiError('NETWORK_ERROR', 'Cannot reach the OnStream API. Is the server running?')
+  }
+  if (!response.ok) throw await readError(response)
+  return response.json()
+}
+
+export async function checkApiHealth() {
+  try {
+    const response = await fetch('/api/health')
+    return response.ok
+  } catch {
+    return false
+  }
+}
