@@ -1,7 +1,9 @@
 import {
   calculateElapsedHours,
   calculatePhaseRecovery,
+  calculateRecoveryPercentage,
 } from '../calculations/recovery.js'
+import { assessProductionStability, STABILITY_RESULT } from '../calculations/stability.js'
 import {
   MEASUREMENT_STATUS,
   orderForDisplay,
@@ -40,6 +42,16 @@ export function analyseRestart({ event, settings, columns, records }) {
 
   const latest = results.get(usable.at(-1))
 
+  const stability = describeStability(
+    assessProductionStability(
+      usable.map((m) => ({ elapsedHours: results.get(m).elapsedHours, oilRate: m.oilRate })),
+      settings,
+    ),
+    usable,
+    event,
+    settings,
+  )
+
   return {
     event: describeEvent(event),
     settings,
@@ -54,6 +66,7 @@ export function analyseRestart({ event, settings, columns, records }) {
       lastElapsedHours: latest.elapsedHours,
       latest: { timestamp: usable.at(-1).timestamp.text, ...latest },
     },
+    stability,
     measurements: rows,
   }
 }
@@ -72,6 +85,48 @@ function calculateMeasurementRecovery(measurement, event) {
 // Invalid rows have no calculated values.
 function emptyRecovery() {
   return { elapsedHours: null, oil: null, water: null, gas: null, flowingPressure: null }
+}
+
+const STABILITY_CAVEAT =
+  'This is a mathematical criterion on the measured oil rate, not an operational judgement that the well is stable.'
+
+// Adds the timestamps, rows, recovery and a plain-language message to the
+// raw stability assessment.
+function describeStability(assessment, usable, event, settings) {
+  const criterion = `±${settings.tolerancePercent}% over ${settings.consecutiveObservations} consecutive observations`
+  const described = { ...assessment, criterion, caveat: STABILITY_CAVEAT }
+
+  if (assessment.result === STABILITY_RESULT.INSUFFICIENT_DATA) {
+    described.message =
+      `Stability could not be established: ${assessment.observationsAvailable} valid observations, ` +
+      `${assessment.observationsRequired} required.`
+    return described
+  }
+
+  if (assessment.result === STABILITY_RESULT.CRITERION_NOT_MET) {
+    described.message = assessment.allWindowsZeroRate
+      ? 'Stability criterion not met: the oil rate was zero throughout the available data.'
+      : `Stability criterion not met in the available data (${criterion}).`
+    return described
+  }
+
+  const { window } = assessment
+  const windowMeasurements = usable.slice(window.startIndex, window.startIndex + settings.consecutiveObservations)
+  described.window = {
+    ...window,
+    startTimestamp: windowMeasurements[0].timestamp.text,
+    confirmedTimestamp: windowMeasurements.at(-1).timestamp.text,
+    rowNumbers: windowMeasurements.map((m) => m.rowNumber),
+    meanOilRecoveryPercent: calculateRecoveryPercentage(window.meanOilRate, event.baseline.oilRate),
+  }
+  described.message =
+    `Stability criterion met at ${formatHours(window.timeToStabilityHours)} h after restart ` +
+    `(${criterion}), confirmed at ${formatHours(window.confirmedAtHours)} h.`
+  return described
+}
+
+function formatHours(hours) {
+  return Number.isInteger(hours) ? String(hours) : hours.toFixed(2)
 }
 
 function describeEvent(event) {

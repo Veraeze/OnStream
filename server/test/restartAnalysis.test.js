@@ -114,3 +114,34 @@ test('the event is described with its original timestamp text', () => {
   assert.equal(result.event.restartOffsetMinutes, 60)
   assert.equal(result.event.shutInDurationHours, 36)
 })
+
+test('stability result is included with timestamps, rows and recovery', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const { parseProductionCsv } = await import('../src/ingestion/productionCsv.js')
+  const buffer = await readFile(new URL('../../sample-data/restart_field_demo.csv', import.meta.url))
+  const parsed = parseProductionCsv(buffer)
+  const { stability } = analyseRestart({ event: eventWith(), settings, ...parsed })
+  assert.equal(stability.result, 'CRITERION_MET')
+  assert.equal(stability.window.timeToStabilityHours, 8)
+  assert.equal(stability.window.confirmedAtHours, 12)
+  assert.equal(stability.window.startTimestamp, '2026-03-14T14:00+01:00')
+  assert.deepEqual(stability.window.rowNumbers, [11, 12, 13, 14])
+  assert.equal(stability.window.meanOilRate, 1203.5)
+  assert.ok(Math.abs(stability.window.meanOilRecoveryPercent - 97.056451) < 1e-5)
+  assert.match(stability.message, /met at 8 h after restart \(±5% over 4 consecutive observations\), confirmed at 12 h/)
+  assert.match(stability.caveat, /not an operational judgement/)
+})
+
+test('insufficient observations produce an explanatory message', () => {
+  const { stability } = analyseRestart({
+    event: eventWith(),
+    settings,
+    columns,
+    records: records([
+      ['2026-03-14T08:00+01:00', '578', '355', '1123000'],
+      ['2026-03-14T09:00+01:00', '755', '346', '1311000'],
+    ]),
+  })
+  assert.equal(stability.result, 'INSUFFICIENT_DATA')
+  assert.equal(stability.message, 'Stability could not be established: 2 valid observations, 4 required.')
+})
