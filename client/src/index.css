@@ -1,0 +1,31 @@
+/* Placeholder styles for Milestone 1. The full visual design
+   ("well test report sheet") arrives in Milestone 6. */
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #22262b;
+  background: #f4f1e8;
+}
+
+body {
+  margin: 0;
+}
+
+.setup {
+  max-width: 40rem;
+  margin: 4rem auto;
+  padding: 0 1.25rem;
+}
+
+.setup h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+}
+
+.setup p {
+  line-height: 1.5;
+}
+
+.api-status {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.9rem;
+}
