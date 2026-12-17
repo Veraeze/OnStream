@@ -1,6 +1,7 @@
 import express from 'express'
 import analysisRoutes from './routes/analysisRoutes.js'
 import healthRoutes from './routes/healthRoutes.js'
+import reportRoutes from './routes/reportRoutes.js'
 import { HttpError } from './utils/httpError.js'
 
 // Builds and configures the Express app without starting a server.
@@ -10,6 +11,7 @@ export function createApp() {
 
   app.use('/api/health', healthRoutes)
   app.use('/api/analyses', analysisRoutes)
+  app.use('/api/reports', reportRoutes)
 
   // Unknown /api routes get a JSON 404 instead of Express's default HTML page.
   app.use('/api', (req, res) => {

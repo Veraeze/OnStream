@@ -38,6 +38,27 @@ export async function runAnalysis(fields, file) {
   return response.json()
 }
 
+// POST /api/reports. The server re-runs the analysis from the same inputs
+// and returns a CSV file, which is handed to the browser as a download.
+export async function downloadReport(fields, file) {
+  let response
+  try {
+    response = await fetch('/api/reports', { method: 'POST', body: buildForm(fields, file) })
+  } catch {
+    throw new ApiError('NETWORK_ERROR', 'Cannot reach the OnStream API. Is the server running?')
+  }
+  if (!response.ok) throw await readError(response)
+
+  const disposition = response.headers.get('content-disposition') ?? ''
+  const fileName = /filename="?([^";]+)"?/.exec(disposition)?.[1] ?? 'onstream_report.csv'
+  const url = URL.createObjectURL(await response.blob())
+  const link = document.createElement('a')
+  link.href = url
+  link.download = fileName
+  link.click()
+  URL.revokeObjectURL(url)
+}
+
 export async function checkApiHealth() {
   try {
     const response = await fetch('/api/health')

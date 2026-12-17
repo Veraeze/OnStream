@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ApiError, runAnalysis } from './api/onStreamApi.js'
+import { ApiError, downloadReport, runAnalysis } from './api/onStreamApi.js'
 import TrendCharts from './charts/TrendCharts.jsx'
 import AppHeader from './components/AppHeader.jsx'
 import ColumnMappingPanel from './components/ColumnMappingPanel.jsx'
@@ -7,6 +7,7 @@ import EmptyState from './components/EmptyState.jsx'
 import ErrorMessage from './components/ErrorMessage.jsx'
 import MeasurementsTable from './components/MeasurementsTable.jsx'
 import RecoverySummary from './components/RecoverySummary.jsx'
+import ResultsHeader from './components/ResultsHeader.jsx'
 import RestartEventForm from './components/RestartEventForm.jsx'
 import StabilityPanel from './components/StabilityPanel.jsx'
 import { buildEventFields, checkEventForm, EMPTY_EVENT_FORM } from './eventForm.js'
@@ -22,6 +23,9 @@ export default function App() {
   // server's request for one when the file's headers don't match.
   const [columnMapping, setColumnMapping] = useState(null)
   const [mappingRequest, setMappingRequest] = useState(null)
+  // The exact inputs behind the result on screen. The report is built from
+  // these, so later edits to the form cannot make it disagree with the screen.
+  const [analysedInput, setAnalysedInput] = useState(null)
 
   function handleFileChange(nextFile) {
     setFile(nextFile)
@@ -41,6 +45,7 @@ export default function App() {
     setBusy(true)
     try {
       setResult(await runAnalysis(fields, file))
+      setAnalysedInput({ fields, file })
       setColumnMapping(mapping)
       setMappingRequest(null)
     } catch (error) {
@@ -89,6 +94,10 @@ export default function App() {
         {!result && !requestError && !mappingRequest && <EmptyState />}
         {result && (
           <>
+            <ResultsHeader
+              result={result}
+              onDownload={() => downloadReport(analysedInput.fields, analysedInput.file)}
+            />
             <RecoverySummary result={result} />
             <StabilityPanel stability={result.stability} offsetMinutes={result.event.restartOffsetMinutes} />
             <TrendCharts result={result} />
