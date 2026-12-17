@@ -12,3 +12,11 @@ export const STABILITY_LIMITS = {
 }
 
 export const WELL_ID_MAX_LENGTH = 64
+
+// Post-restart measurement CSV schema. Extra columns are allowed: they are
+// kept in the report but never validated or used.
+export const REQUIRED_COLUMNS = ['timestamp', 'oil_rate', 'water_rate', 'gas_rate', 'flowing_pressure']
+
+export const RATE_COLUMNS = ['oil_rate', 'water_rate', 'gas_rate']
+
+export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024

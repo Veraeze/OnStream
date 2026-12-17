@@ -1,0 +1,16 @@
+timestamp,oil_rate,water_rate,gas_rate,flowing_pressure,remarks
+2026-03-14T09:00+01:00,755,346,1311000,546,Listed out of order
+2026-03-14T06:00+01:00,0,0,0,1012,"Choke opened at restart, no flow yet"
+2026-03-14T05:30+01:00,0,0,0,1015,Reading taken before restart
+2026-03-14T07:00+01:00,332,340,755000,,Pressure transmitter offline
+2026-03-14T08:00+01:00,-578,355,1123000,631,Sign error in oil rate
+2026-03-14T10:00+01:00,905,346,1492000,-3,Gauge drift
+2026-03-14T11:00+01:00,988,,1545000,472,Water meter not read
+2026-03-14T12:00,1073,328,1654000,459,Timestamp has no UTC offset
+2026-03-14T13:00+01:00,1108,322,1.66 MMscf,447,Units typed into gas rate
+2026-03-14T14:00+01:00,1172,331,1775000,445,Duplicate reading A
+2026-03-14T13:00Z,1180,331,1775000,445,"Duplicate reading B, same instant written in UTC"
+2026-03-14T15:00+01:00,Infinity,330,1799000,441,Non-finite value
+2026-03-14T16:00+01:00,1201,325,1787000,437,Normal reading
+2026-02-30T18:00+01:00,1245,333,1875000,437,Impossible date
+2026-03-14T18:00+01:00,1245,333,1875000,437,Normal reading
