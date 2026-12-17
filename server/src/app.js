@@ -1,4 +1,5 @@
 import express from 'express'
+import analysisRoutes from './routes/analysisRoutes.js'
 import healthRoutes from './routes/healthRoutes.js'
 import { HttpError } from './utils/httpError.js'
 
@@ -8,6 +9,7 @@ export function createApp() {
   const app = express()
 
   app.use('/api/health', healthRoutes)
+  app.use('/api/analyses', analysisRoutes)
 
   // Unknown /api routes get a JSON 404 instead of Express's default HTML page.
   app.use('/api', (req, res) => {
